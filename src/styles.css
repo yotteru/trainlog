@@ -1,0 +1,234 @@
+/* 色：暗い背景、強調はオレンジ、伸び・良い変化は青（モック 3版と同じ） */
+:root {
+  --bg: #111315;
+  --card: #1c1f23;
+  --line: #2a2e34;
+  --line-strong: #3a3f46;
+  --text: #f2f3f5;
+  --sub: #a3aab4;
+  --accent: #ff8a3d;
+  --accent-ink: #1a0e05;
+  --accent-soft: #ffb07a;
+  --good: #9dc8f7;
+  --error: #ff8f8f;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+/* 全体：上が中身（スクロール）、下が固定のタブ */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screen {
+  padding: calc(16px + env(safe-area-inset-top)) 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 100%;
+}
+.screen.center {
+  min-height: 100dvh;
+  justify-content: center;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.brand {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+}
+.title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.card p {
+  margin: 0 0 6px;
+}
+.card p:last-child {
+  margin-bottom: 0;
+}
+.card.list {
+  padding: 6px 14px;
+}
+.card-label {
+  margin: 0;
+  padding: 8px 0 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sub);
+}
+.list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.chevron {
+  color: var(--sub);
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.6;
+}
+.error {
+  color: var(--error);
+  font-size: 14px;
+}
+.uid {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card);
+  word-break: break-all;
+  user-select: all;
+}
+.version {
+  margin: auto 0 0;
+  padding: 8px 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--sub);
+}
+.offline {
+  padding: calc(6px + env(safe-area-inset-top)) 16px 6px;
+  background: #3a2a14;
+  color: var(--accent-soft);
+  font-size: 13px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.field input {
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 16px; /* 16px 未満だと iPhone が拡大する */
+}
+
+.primary,
+.secondary {
+  width: 100%;
+  height: 56px;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary {
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.primary:disabled {
+  background: var(--line-strong);
+  color: var(--sub);
+  cursor: default;
+}
+.secondary {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+}
+.bottom-actions {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* 下のタブ */
+.tabbar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 60px;
+  border: 0;
+  background: transparent;
+  color: var(--sub);
+  font-size: 11px;
+  cursor: pointer;
+}
+.tab.active {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

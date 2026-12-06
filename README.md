@@ -5,3 +5,14 @@
 - 今の状態と次にやること：`docs/HANDOFF.md`
 - 作業の流れ：`docs/WORKLOG.md`
 - 作業の決まり：`CLAUDE.md`
+- 手順（段階ごとの「やること」と「確かめること」）：`docs/setup-step1.md`（土台）
+- DB に流す SQL の一覧と順番：`supabase/sql/README.md`
+- 公開先（予定）：https://yotteru.github.io/trainlog/
+
+## 開発
+
+```bash
+npm install
+npx tsc -p .   # 型チェック
+npm test       # テスト（アプリのロジックと、PGlite 上の SQL）
+```

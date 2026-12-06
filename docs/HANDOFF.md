@@ -1,7 +1,7 @@
 # HANDOFF: 筋トレの記録アプリ（trainlog）（2026-12-06）
 
 ## 現在地（1行）
-v0 の範囲と受け入れ基準が決まった（仕様 §9）。画面の形が決まった（仕様 §3、モック 3版）。アプリのコードはまだ無い。次は作る順番（仕様 §4.3）の了承をもらって、ステップ1（土台）から作る。
+ステップ1（土台）を作った：DB の SQL（00・01・10・99）とテスト、PWA の土台（ログイン・タブ・設定の版と日時）、GitHub Pages の仕組み。利用者の設定（`docs/setup-step1.md`）待ち。リポジトリが非公開なので、公開にするかの返事待ち。
 
 ## 決定事項
 - 仕様の正本は `docs/SPEC.md`。流れは `docs/WORKLOG.md`。決まりは `CLAUDE.md`（日本語・セキュリティ・Supabase・記録と整合性）。
@@ -19,13 +19,25 @@ v0 の範囲と受け入れ基準が決まった（仕様 §9）。画面の形�
 - 画面の形はモック 3版で決定（仕様 §3）。セットの定義（8〜12 回で1セット、1種目 3〜5 セット）、ウォームアップは記録しない、12 回に届いたら重さを1段上げる。
 
 ## 未決事項
-- 作る順番（仕様 §4.3）の了承（2026-12-06 に提案）。
+- リポジトリを公開にするか（2026-12-06 に質問）。今は非公開で、無料の GitHub Pages が使えない。CLAUDE.md は「公開」を前提に書いてある。履歴は 2026-12-06 に確かめて問題なし（作者は noreply だけ、秘密の値・メールアドレス無し）。公開にしない場合は、別の置き場所（Cloudflare Pages など）を考える。
 - 分析で送るまとめの中身（仕様 §2.2 は案のまま。ステップ5で決める）。
 
 ## 次のアクション
-1. 作る順番（仕様 §4.3）の了承をもらう。
-2. ステップ1（土台）：`supabase/sql/00_check_before_install.sql`・`01_schema.sql`（RLS・members・RPC・PGlite のテスト）、Vite + React + TypeScript の PWA（ログイン・タブ・版と日時）、GitHub Actions で Pages に公開、`docs/setup-step1.md`。作り方は selflog を読んで揃える（読むだけ）。
-3. 作業ごとに：`npx tsc -p .` と `npm test` → 画面は Playwright で iPhone 16・SE の大きさ → 文書を直す → 秘密の確認 → 作者メールを確かめてコミット → 2 つのブランチに push。テストの件数：まだ無し。
+1. 利用者に `docs/setup-step1.md` を進めてもらう（SQL 00・01・10 を流す、Exposed schemas に trainlog、リポジトリを公開、Pages と Variables、iPhone でログイン）。終わったら「確かめること」の結果を聞き、`supabase/sql/README.md` の「流したか」を直す。
+2. ステップ2（記録）：記録中・種目を選ぶ・あとから記録・終了（前回の値、上げどき）。DB の関数はステップ1の 01 にある（`workout_start`・`item_add`・`set_add`・`previous_sets` など）。画面はモック 3版と仕様 §3.3〜3.5。
+3. 作業ごとに：`npx tsc -p .` と `npm test`（今 25 件）→ 画面は下の「画面の確かめ方」で iPhone 16・SE の大きさ → 文書を直す → 秘密の確認 → 作者メールを確かめてコミット → 2 つのブランチに push（Pages は main の push で置き直される）。
+
+## 画面の確かめ方（リポジトリには入れていない）
+- `VITE_BASE=/trainlog/ VITE_SUPABASE_URL=https://example.supabase.co VITE_SUPABASE_ANON_KEY=x npx vite build` → `npx vite preview --base /trainlog/ --port 4173`。
+- Playwright（入っているものを `require(<npm root -g>/playwright)` で読む）で、`https://example.supabase.co/**` を `route` で横取りして偽のデータを返す（`rpc/is_member` など）。ログインは localStorage の `trainlog-auth` に偽のセッション（`expires_at` を先の時刻に）を入れる。Service Worker は止める（`serviceWorkers: 'block'`）。画面は 393×852 と 375×667。
+- 確かめ用のスクリプトは一時フォルダに置いたので、新しい会話には残らない。同じやり方で作り直す。
+
+## 資産
+- アプリ：`src/`（画面 `screens/`、部品 `components/`、ロジックとテスト `lib/`）。公開先（予定）`https://yotteru.github.io/trainlog/`。アイコンは `scripts/make-icons.mjs` で作る。
+- DB：`supabase/sql/`（一覧と流したかは `supabase/sql/README.md`）。テスト `supabase/tests/`（PGlite）。
+- 公開：`.github/workflows/pages.yml`（main に push で置き直す）。
+- 文書：`README.md`、`CLAUDE.md`、`docs/`（仕様・手順 `setup-step1.md`・作業ログ・この引き継ぎ）。
+- モック：https://claude.ai/artifact/9uM9HXhDC5t7irdiKA8NeF
 
 ## 次セッションへの開始指示（コピペ用）
-trainlog リポジトリの docs/HANDOFF.md と CLAUDE.md を読んで。着手前に不明点を全部質問して。説明は日本語で。
+trainlog リポジトリの docs/HANDOFF.md と CLAUDE.md を読んで。着手前に不明点を全部質問して。なければ次のアクション1から開始して。説明は日本語で。
