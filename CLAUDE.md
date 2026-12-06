@@ -25,6 +25,7 @@
 
 - 無料枠のプロジェクト数の上限のため、残量アプリ（`yotteru/selflog`）と同じ Supabase プロジェクトを使う。将来 zanryo と連携する（トータルボディケア）ので、ログイン（Supabase Auth）も同じにする。
 - このアプリのものは名前で分ける：スキーマ `trainlog`（アプリから使う関数・ビュー）と `trainlog_private`（テーブル・中の関数）、Edge Function は `trainlog-*`、シークレットは `TRAINLOG_*`。
+- **ほかのリポジトリ（`yotteru/selflog` など）は読むだけ。書き換え・コミット・push・Issue や PR への書き込みは、利用者が許可するまで絶対にしない。**
 - **ほかのアプリのスキーマ（`zanryo`・`zanryo_private`・shiori のもの）や関数・シークレットは、読まない・変えない・消さない。** 連携が必要になったら、仕様に書いて利用者に確かめてから、決めた関数だけでつなぐ。
 - DB の変更は `supabase/sql/` に番号を足した新しいファイル（`00_...sql` から）で作り、利用者が SQL Editor で流す。流済みのファイルは書き換えない。各ファイルの先頭に二重実行の確認を入れる。`supabase db push` は使わない（ほかのアプリのマイグレーション履歴と混ざる）。
 - 新しい関数は作ると誰でも実行できるので、ファイルの最後で `revoke` / `grant` を書く。書き込みは security definer の RPC、テーブルは RLS で本人だけ。
