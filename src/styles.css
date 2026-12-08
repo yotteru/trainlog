@@ -33,6 +33,10 @@ input {
   font: inherit;
   color: inherit;
 }
+/* ボタンのダブルタップで拡大しない */
+button {
+  touch-action: manipulation;
+}
 
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
