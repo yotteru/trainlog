@@ -1,7 +1,7 @@
 # HANDOFF: 筋トレの記録アプリ（trainlog）（2026-12-09）
 
 ## 現在地（1行）
-ステップ1（土台）を作り、公開できた（リポジトリは公開、Safari でログインできた）。入る画面を2段階（メールだけ → パスワードだけ）にして、ホーム画面のアプリから入れた（2026-12-09、iPad mini）。iPad で下のタブが見えなかったのは画面を拡大していたためで、拡大・縮小を止めた。次はステップ2（記録）。
+ステップ2（記録）を作った（2026-12-09。新しい SQL なし）。利用者の確かめ（`docs/setup-step2.md`）待ち。ステップ1は公開・ログインまで済み（入る画面は2段階、拡大・縮小なし）。
 
 ## 決定事項
 - 仕様の正本は `docs/SPEC.md`。流れは `docs/WORKLOG.md`。決まりは `CLAUDE.md`（日本語・セキュリティ・Supabase・記録と整合性）。
@@ -22,20 +22,21 @@
 - 分析で送るまとめの中身（仕様 §2.2 は案のまま。ステップ5で決める）。
 
 ## 次のアクション
-1. （済み待ち）下のタブと設定の版・日時が出るかは、利用者が次に開いたときに一緒に聞く。`supabase/sql/README.md` の「流したか」も直す。文字の欄とパスワードの欄は同じ画面に置かない（ホーム画面のアプリが落ちる。仕様 §10）。`docs/setup-step1.md` の「確かめること」の結果を聞き、`supabase/sql/README.md` の「流したか」を直す（ログインできたので 00・01・10 は流してある見込み）。
-2. ステップ2（記録）：記録中・種目を選ぶ・あとから記録・終了（前回の値、上げどき）。DB の関数はステップ1の 01 にある（`workout_start`・`item_add`・`set_add`・`previous_sets` など）。画面はモック 3版と仕様 §3.3〜3.5。
-3. 作業ごとに：`npx tsc -p .` と `npm test`（今 28 件）→ 画面は下の「画面の確かめ方」で iPhone 16・SE の大きさ → 文書を直す → 秘密の確認 → 作者メールを確かめてコミット → 2 つのブランチに push（Pages は main の push で置き直される）。
+1. 利用者に `docs/setup-step2.md` の「確かめること」を進めてもらい、使った感想で直す。ステップ1の「確かめること」（タブ・設定の版と日時）もあわせて聞く。
+2. ステップ3（記録の一覧と設定）：記録のタブ（一覧・種目 × 日）、目標・食事の基準・種目の管理。目標のテーブルは新しい SQL（`02_...sql`）で足す。画面はモック 3版と仕様 §3.7。
+3. 作業ごとに：`npx tsc -p .` と `npm test`（今 49 件）→ 画面は下の「画面の確かめ方」で iPhone 16・SE の大きさ → 文書を直す → 秘密の確認 → 作者メールを確かめてコミット → 2 つのブランチに push（Pages は main の push で置き直される）。
 
 ## 画面の確かめ方（リポジトリには入れていない）
 - `VITE_BASE=/trainlog/ VITE_SUPABASE_URL=https://example.supabase.co VITE_SUPABASE_ANON_KEY=x npx vite build` → `npx vite preview --base /trainlog/ --port 4173`。
 - Playwright（入っているものを `require(<npm root -g>/playwright)` で読む）で、`https://example.supabase.co/**` を `route` で横取りして偽のデータを返す（`rpc/is_member` など）。ログインは localStorage の `trainlog-auth` に偽のセッション（`expires_at` を先の時刻に）を入れる。Service Worker は止める（`serviceWorkers: 'block'`）。画面は 393×852 と 375×667、利用者は記録を忘れたときに iPad mini も使うので、1133×744 で大きく崩れていないかも見る。
+- ステップ2からは、`route` で偽の DB（ビューの行の絞り込み `eq`・`neq`・`is`・`in`・`gte`・`order`・`limit` と、関数 `rpc/*` をその場で動かすもの）を返し、画面を順に押して確かめた。`window.confirm` は `page.on('dialog', d => d.accept())`。Playwright の名前の探し方は全角の空白を普通の空白に揃えるので、正規表現では `.` で受ける。
 - 確かめ用のスクリプトは一時フォルダに置いたので、新しい会話には残らない。同じやり方で作り直す。
 
 ## 資産
 - アプリ：`src/`（画面 `screens/`、部品 `components/`、ロジックとテスト `lib/`）。公開先 `https://yotteru.github.io/trainlog/`。アイコンは `scripts/make-icons.mjs` で作る。
 - DB：`supabase/sql/`（一覧と流したかは `supabase/sql/README.md`）。テスト `supabase/tests/`（PGlite）。
 - 公開：`.github/workflows/pages.yml`（main に push で置き直す）。
-- 文書：`README.md`、`CLAUDE.md`、`docs/`（仕様・手順 `setup-step1.md`・作業ログ・この引き継ぎ）。
+- 文書：`README.md`、`CLAUDE.md`、`docs/`（仕様・手順 `setup-step1.md`・`setup-step2.md`・作業ログ・この引き継ぎ）。
 - モック：https://claude.ai/artifact/9uM9HXhDC5t7irdiKA8NeF
 
 ## 次セッションへの開始指示（コピペ用）

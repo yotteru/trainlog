@@ -271,3 +271,245 @@ code {
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* ---- 記録（ステップ2） ---- */
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.primary.small,
+.secondary.small {
+  height: 48px;
+  font-size: 15px;
+}
+.field input[type='date'],
+.field input[type='time'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.good {
+  color: var(--good);
+}
+.danger {
+  color: var(--error);
+}
+.link-btn.left {
+  align-self: flex-start;
+  padding: 0;
+}
+.link-sub {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--sub);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.workout-head {
+  align-items: flex-start;
+}
+.head-btn {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.card.current {
+  border: 1px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card.current p {
+  margin: 0;
+}
+.item-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.item-row > span:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item-row > .note {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+.raise {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #3a2a14;
+  color: var(--accent-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.set-list {
+  display: flex;
+  flex-direction: column;
+}
+.set-row {
+  display: grid;
+  grid-template-columns: 5.5em 1fr auto;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 4px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.set-row .good {
+  font-size: 12px;
+}
+.set-row.editing {
+  background: #2a2016;
+  border-radius: 8px;
+}
+.numfield {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.numfield-label {
+  font-size: 13px;
+  color: var(--sub);
+}
+.numfield-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  gap: 4px;
+}
+.step-btn {
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+.num {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  text-align: center;
+  font-size: 22px !important; /* 16px 以上（iPhone が拡大しない） */
+  font-weight: 700;
+}
+.num.invalid {
+  border-color: var(--error);
+}
+.bw {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--sub);
+}
+.action-bar {
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.stats {
+  display: flex;
+  gap: 10px;
+}
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  min-width: 0;
+}
+.stat.wide {
+  flex: 1.6;
+}
+.stat strong {
+  font-size: 26px;
+  line-height: 1.2;
+}
+.card.pb p {
+  margin: 0 0 4px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+.chip.on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 15px;
+}
+.check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
+.pick-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.note.empty {
+  padding: 12px 0;
+}
