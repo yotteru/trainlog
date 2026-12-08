@@ -37,7 +37,7 @@ SQL Editor で `supabase/sql/01_schema.sql` の中身を貼り付けて実行す
 ## 4. GitHub Pages に置く
 
 0. **リポジトリを公開にする**（無料の GitHub Pages は公開リポジトリでしか使えない。zanryo の selflog と同じ）。
-   - 2026-12-06 時点で `yotteru/trainlog` は非公開。**Settings → General → Danger Zone → Change visibility → Public**。
+   - 2026-12-08 に公開になったのを確かめた（済み）。やり方：**Settings → General → Danger Zone → Change visibility → Public**。
    - 公開しても大丈夫な理由：リポジトリに秘密の値（キー・パスワード）や個人情報（メールアドレス・体の数値）を入れていない。履歴全体（コミットの作者欄を含む）も 2026-12-06 に確かめ、作者は noreply だけ、秘密の値・メールアドレスは無かった。ブラウザに渡る Supabase の URL と公開用のキーは、もともと公開してよい値。データを守っているのは RLS と使える人のリスト（`trainlog_private.members`）。
    - 公開にする直前に、念のため最新の履歴をもう一度確かめる（CLAUDE.md の「秘密の確認」と、`git log --all --format='%an <%ae> | %cn <%ce>' | sort -u` で noreply だけか）。
 1. **Settings → Pages → Build and deployment → Source** を **GitHub Actions** にする。
@@ -77,6 +77,7 @@ SQL Editor で `supabase/sql/01_schema.sql` の中身を貼り付けて実行す
 | 「データベースの準備がまだのようです」＋ `PGRST202` | 01 を流したのと違うプロジェクトを見ている、または 01 がまだ。手順1〜2 をやり直す |
 | 「まだ登録されていません」 | 手順3 がまだ。画面に出ている UID で 10 を流す |
 | 「メールアドレスかパスワードが違います」 | zanryo と同じものを入れる。zanryo のパスワードを変えたなら、それと同じ |
+| ホーム画面のアプリで、入力欄を押すと画面が暗くなって固まる | iOS のパスワード自動入力のせい。ホーム画面のアプリは最初から自動入力を使わない入力欄（パスワードは手で入れる）。古い版のままなら、アプリを閉じて開き直す（新しい版に入れ替わる）か、ホーム画面から削除して Safari から入れ直す |
 
 ## やめるとき
 
