@@ -41,12 +41,16 @@ code {
 
 /* 全体：上が中身（スクロール）、下が固定のタブ */
 .app {
+  /* 高さは 100dvh にせず、見えている枠いっぱいに貼りつける。
+     iPad のホーム画面のアプリで 100dvh が見えている高さより大きくなり、下のタブが見えなくなったため（2026-12-09） */
+  position: fixed;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  height: 100dvh;
 }
 .content {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }

@@ -1,7 +1,7 @@
-# HANDOFF: 筋トレの記録アプリ（trainlog）（2026-12-08）
+# HANDOFF: 筋トレの記録アプリ（trainlog）（2026-12-09）
 
 ## 現在地（1行）
-ステップ1（土台）を作り、公開できた（リポジトリは公開、Safari でログインできた）。ホーム画面のアプリでログインの入力欄を押すと落ちる件は、しおりの切り分けに合わせて入る画面を2段階（メールだけ → パスワードだけ）にした（2026-12-08）。利用者の実機での確かめ待ち。
+ステップ1（土台）を作り、公開できた（リポジトリは公開、Safari でログインできた）。入る画面を2段階（メールだけ → パスワードだけ）にして、ホーム画面のアプリから入れた（2026-12-09、iPad mini）。iPad で下のタブが見えなかったので画面の高さの決め方を直した。利用者の確かめ待ち（タブ・設定の版と日時）。
 
 ## 決定事項
 - 仕様の正本は `docs/SPEC.md`。流れは `docs/WORKLOG.md`。決まりは `CLAUDE.md`（日本語・セキュリティ・Supabase・記録と整合性）。
@@ -19,17 +19,16 @@
 - 画面の形はモック 3版で決定（仕様 §3）。セットの定義（8〜12 回で1セット、1種目 3〜5 セット）、ウォームアップは記録しない、12 回に届いたら重さを1段上げる。
 
 ## 未決事項
-- ホーム画面のアプリで入力欄を押すと落ちる件（2026-12-08）。2段階の入る画面で直ったか、利用者の確かめ待ち。直らなければ、しおりの `src/ui/InputTest.tsx`（入力欄のテスト）を持ってきて切り分ける（しおりのリポジトリは読むだけ。持ってくるときは利用者に確かめる）。
 - 分析で送るまとめの中身（仕様 §2.2 は案のまま。ステップ5で決める）。
 
 ## 次のアクション
-1. 利用者に、ホーム画面のアプリで入れるか確かめてもらう（2段階の画面）。`docs/setup-step1.md` の「確かめること」の結果を聞き、`supabase/sql/README.md` の「流したか」を直す（ログインできたので 00・01・10 は流してある見込み）。
+1. 利用者に、下のタブと設定の版・日時が出るか確かめてもらう。文字の欄とパスワードの欄は同じ画面に置かない（ホーム画面のアプリが落ちる。仕様 §10）。`docs/setup-step1.md` の「確かめること」の結果を聞き、`supabase/sql/README.md` の「流したか」を直す（ログインできたので 00・01・10 は流してある見込み）。
 2. ステップ2（記録）：記録中・種目を選ぶ・あとから記録・終了（前回の値、上げどき）。DB の関数はステップ1の 01 にある（`workout_start`・`item_add`・`set_add`・`previous_sets` など）。画面はモック 3版と仕様 §3.3〜3.5。
 3. 作業ごとに：`npx tsc -p .` と `npm test`（今 28 件）→ 画面は下の「画面の確かめ方」で iPhone 16・SE の大きさ → 文書を直す → 秘密の確認 → 作者メールを確かめてコミット → 2 つのブランチに push（Pages は main の push で置き直される）。
 
 ## 画面の確かめ方（リポジトリには入れていない）
 - `VITE_BASE=/trainlog/ VITE_SUPABASE_URL=https://example.supabase.co VITE_SUPABASE_ANON_KEY=x npx vite build` → `npx vite preview --base /trainlog/ --port 4173`。
-- Playwright（入っているものを `require(<npm root -g>/playwright)` で読む）で、`https://example.supabase.co/**` を `route` で横取りして偽のデータを返す（`rpc/is_member` など）。ログインは localStorage の `trainlog-auth` に偽のセッション（`expires_at` を先の時刻に）を入れる。Service Worker は止める（`serviceWorkers: 'block'`）。画面は 393×852 と 375×667。
+- Playwright（入っているものを `require(<npm root -g>/playwright)` で読む）で、`https://example.supabase.co/**` を `route` で横取りして偽のデータを返す（`rpc/is_member` など）。ログインは localStorage の `trainlog-auth` に偽のセッション（`expires_at` を先の時刻に）を入れる。Service Worker は止める（`serviceWorkers: 'block'`）。画面は 393×852 と 375×667、利用者が iPad mini も使うので 1133×744 も。
 - 確かめ用のスクリプトは一時フォルダに置いたので、新しい会話には残らない。同じやり方で作り直す。
 
 ## 資産
